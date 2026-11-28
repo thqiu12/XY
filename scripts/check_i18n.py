@@ -14,7 +14,9 @@ PAGES = [
     "investors.html", "partners.html", "story.html", "technology.html",
 ]
 # Japanese allowed on English pages (names that have no English form, official license numbers, and the link back to Japanese)
-JA_ALLOW = ["株式会社XY", "薛 偉軒", "日本語", "派13-318864", "13-ユ-320024", "薛"]
+JA_ALLOW = ["株式会社XY", "薛 偉軒", "日本語", "派13-318864", "13-ユ-320024", "薛",
+            # legal names of group members, used as the structured-data "name" (English goes in alternateName)
+            "株式会社SGG外語学院", "知日株式会社", "CCC株式会社", "学校法人羽場学園", "学校法人平井学園"]
 JA_CHARS = re.compile(r"[぀-ヿ㐀-鿿！-｠　-〿]")
 
 errors = []
