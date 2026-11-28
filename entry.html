@@ -31,13 +31,14 @@
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://xy-cloud.org/" },
-        { "@type": "ListItem", "position": 2, "name": "採用情報" }
+        { "@type": "ListItem", "position": 2, "name": "採用情報", "item": "https://xy-cloud.org/recruit.html" },
+        { "@type": "ListItem", "position": 3, "name": "エントリー" }
       ]
     },
     {
       "@type": "WebPage",
-      "name": "採用情報｜XY Group",
-      "url": "https://xy-cloud.org/recruit.html",
+      "name": "エントリー（応募フォーム）｜XY Group 採用情報",
+      "url": "https://xy-cloud.org/entry.html",
       "inLanguage": "ja",
       "about": { "@type": "Organization", "name": "株式会社XY", "url": "https://xy-cloud.org/" }
     }
@@ -78,7 +79,7 @@
       <form class="form" method="post" action="https://sgg-school.com/recruit/entry.php" enctype="multipart/form-data" id="entryForm">
         <input type="hidden" name="from" value="xy">
         <input type="hidden" name="t" value="">
-        <div class="field"><label for="f-job">応募する求人<span class="req">必須</span></label><select id="f-job" name="job" required><option value="">（選択してください）</option><option value="rikei-sagamihara" data-ctype="専門学校講師">中途採用｜非常勤 理系科目（数学、物理、生物）講師（神奈川柔整鍼灸専門学校）</option><option value="rikei-sagamihara-2" data-ctype="専門学校講師">中途採用｜非常勤 理系科目（数学、物理、生物）講師（神奈川柔整鍼灸専門学校）</option><option value="romu-keiri" data-ctype="バックオフィス">中途採用｜労務・経理（株式会社SGG外語学院 本部）</option><option value="somu" data-ctype="バックオフィス">中途採用｜総務（株式会社SGG外語学院 本部）</option></select></div>
+        <div class="field"><label for="f-job">応募する求人<span class="req">必須</span></label><select id="f-job" name="job" required><option value="">（選択してください）</option><option value="rikei-sagamihara" data-ctype="専門学校講師">中途採用｜非常勤 理系科目（数学、物理、生物）講師（神奈川柔整鍼灸専門学校・時給 4,000円）</option><option value="rikei-sagamihara-2" data-ctype="専門学校講師">中途採用｜非常勤 理系科目（数学、物理、生物）講師（神奈川柔整鍼灸専門学校・時給 5,000円）</option><option value="romu-keiri" data-ctype="バックオフィス">中途採用｜労務・経理（株式会社SGG外語学院 本部）</option><option value="somu" data-ctype="バックオフィス">中途採用｜総務（株式会社SGG外語学院 本部）</option></select></div>
         <div class="field"><span class="field__label">応募職種<span class="req" style="margin-left:6px">必須</span></span><div class="xy-radios"><label class="xy-radio"><input type="radio" name="ctype" value="バックオフィス" required> バックオフィス</label><label class="xy-radio"><input type="radio" name="ctype" value="専門学校講師" required> 専門学校講師</label></div></div>
         <div class="field"><label for="f-name">お名前<span class="req">必須</span></label><input id="f-name" name="name" required maxlength="80" autocomplete="name" placeholder="例：山田 花子"></div>
         <div class="xy-two"><div class="field"><label for="f-tel">電話番号（携帯可）<span class="req">必須</span></label><input id="f-tel" name="tel" type="tel" required maxlength="20" inputmode="tel" autocomplete="tel" placeholder="例：09012345678"></div><div class="field"><label for="f-mail">メールアドレス<span class="req">必須</span></label><input id="f-mail" name="email" type="email" required maxlength="200" autocomplete="email"></div></div>

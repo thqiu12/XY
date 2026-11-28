@@ -41,9 +41,10 @@ def has_link(html, rel_attrs, href):
     return False
 
 
-def check_hreflang(html, page, where):
+def check_hreflang(html, page, where, en_page=None):
     p = url_path(page)
-    for lang, href in (("ja", SITE + p), ("en", SITE + "en/" + p), ("x-default", SITE + p)):
+    en = en_page or "en/" + p
+    for lang, href in (("ja", SITE + p), ("en", SITE + en), ("x-default", SITE + p)):
         if not has_link(html, {"rel": "alternate", "hreflang": lang}, href):
             err(f"{where}: missing hreflang {lang} -> {href}")
 
@@ -91,8 +92,34 @@ def check_no_japanese():
                 err(f"en/{page}: Japanese text {hit}")
 
 
+def check_jobs():
+    """Job pages: same slugs in both languages, linked to each other, no Japanese on the English side."""
+    ja_dir, en_dir = ROOT / "jobs", ROOT / "en" / "jobs"
+    slugs = {p.name for p in ja_dir.glob("*.html")}
+    for name in sorted(slugs ^ {p.name for p in en_dir.glob("*.html")}):
+        err(f"jobs/{name}: exists in one language only (run scripts/build_en_jobs.py)")
+    sitemap = read(ROOT / "sitemap.xml")
+    en_list = read(ROOT / "en" / "recruit.html")
+    for name in sorted(slugs):
+        if f"<loc>{SITE}en/jobs/{name}</loc>" not in sitemap:
+            err(f"sitemap.xml: missing {SITE}en/jobs/{name}")
+        if f'href="jobs/{name}"' not in en_list:
+            err(f"en/recruit.html: link to jobs/{name} missing (run scripts/build_en_jobs.py)")
+        if not (en_dir / name).exists():
+            continue
+        ja, en = read(ja_dir / name), read(en_dir / name)
+        check_hreflang(ja, f"jobs/{name}", f"jobs/{name}", f"en/jobs/{name}")
+        check_hreflang(en, f"jobs/{name}", f"en/jobs/{name}", f"en/jobs/{name}")
+        if f'href="../en/jobs/{name}"' not in ja:
+            err(f"jobs/{name}: language switch to English missing")
+        if f'href="../../jobs/{name}"' not in en:
+            err(f"en/jobs/{name}: language switch to Japanese missing")
+        for hit in visible_japanese(en)[:5]:
+            err(f"en/jobs/{name}: Japanese text {hit}")
+
+
 def check_links():
-    files = sorted(ROOT.glob("*.html")) + sorted((ROOT / "en").glob("*.html"))
+    files = [f for d in ("", "en", "jobs", "en/jobs") for f in sorted((ROOT / d).glob("*.html"))]
     for f in files:
         html = read(f)
         for attr, target in re.findall(r'\b(href|src)="([^"]+)"', html):
@@ -139,6 +166,7 @@ def check_404():
 if __name__ == "__main__":
     check_pairs()
     check_no_japanese()
+    check_jobs()
     check_links()
     check_sitemap()
     check_404()
