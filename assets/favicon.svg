@@ -1,4 +1,1 @@
-<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-  <rect width="32" height="32" rx="7" fill="#0f2747"/>
-  <text x="16" y="22" text-anchor="middle" font-family="'Noto Sans JP', system-ui, sans-serif" font-size="16" font-weight="900" fill="#ffffff">XY</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0f2747"/><path fill="#fff" transform="translate(2.826 9.229) scale(0.1935)" d="M0.9 70L30.4 29.4L30.4 39.2L2.3 0L17 0L37.9 29L31.9 29.1L52.6 0L66.7 0L38.8 38.5L38.8 29.1L68.5 70L53.5 70L31.5 39.2L37.4 39.2L15.7 70L0.9 70ZM94.9 70L94.9 42.3L97.8 50.3L67.4 0L81.3 0L105.7 40.5L97.9 40.5L122.5 0L135.3 0L104.9 50.3L107.9 42.3L107.9 70L94.9 70Z"/></svg>

@@ -124,8 +124,7 @@ h1, h2, h3, h4 { line-height: 1.35; font-weight: 700; letter-spacing: .01em; col
 }
 .nav__brand { display: flex; align-items: center; gap: 11px; color: var(--ink); font-weight: 900; }
 .nav__brand:hover { text-decoration: none; }
-.nav__brand .logo { color: var(--ink); height: 30px; }
-.nav__brand .brand-jp { font-size: 16px; letter-spacing: .04em; }
+.nav__brand .logo { width: 152px; height: auto; }
 .nav__links { display: flex; align-items: center; gap: 30px; }
 .nav__links a { color: var(--ink-2); font-weight: 500; font-size: 15px; }
 .nav__links a:hover { color: var(--accent-ink); text-decoration: none; }
@@ -771,7 +770,6 @@ h1, h2, h3, h4 { line-height: 1.35; font-weight: 700; letter-spacing: .01em; col
 /* ===================== グループ優先リニューアル（WEWORLD 型、2026-11-20、xy-redesign/apply.py） ===================== */
 :root{--gx-lavender:#eef1fb;--gx-soft:#f4f6fa}
 .gx-header{background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.gx-header .nav__brand .brand-jp{font-size:13px;letter-spacing:.12em;font-weight:900;color:var(--navy)}
 .gx-header .nav__links{gap:26px;margin:0 auto}
 .gx-header .nav__links a{font-weight:700;font-size:14px}
 .gx-header .nav__links a[aria-current]{color:var(--accent)}
@@ -862,7 +860,7 @@ h1, h2, h3, h4 { line-height: 1.35; font-weight: 700; letter-spacing: .01em; col
 /* ===== 改善 r2（2026-11-20）：言語切替のタップ領域 ===== */
 .lang-switch a, .lang-switch span { display: inline-flex; align-items: center; min-height: 30px; padding: 4px 12px; }
 @media (max-width:420px){.lang-switch a, .lang-switch span{padding:4px 8px}}
-@media (max-width:369px){.gx-header .nav__brand .brand-jp{display:none}}
+@media (max-width:369px){.nav__brand .logo{width:120px}}
 
 /* ===== 採用：勤務地で探す（xy_recruit.py） ===== */
 .jf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 28px}
