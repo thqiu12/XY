@@ -124,7 +124,7 @@ h1, h2, h3, h4 { line-height: 1.35; font-weight: 700; letter-spacing: .01em; col
 }
 .nav__brand { display: flex; align-items: center; gap: 11px; color: var(--ink); font-weight: 900; }
 .nav__brand:hover { text-decoration: none; }
-.nav__brand .logo { width: 152px; height: auto; }
+.nav__brand .logo { width: 122px; height: auto; }
 .nav__links { display: flex; align-items: center; gap: 30px; }
 .nav__links a { color: var(--ink-2); font-weight: 500; font-size: 15px; }
 .nav__links a:hover { color: var(--accent-ink); text-decoration: none; }
@@ -860,7 +860,7 @@ h1, h2, h3, h4 { line-height: 1.35; font-weight: 700; letter-spacing: .01em; col
 /* ===== 改善 r2（2026-11-20）：言語切替のタップ領域 ===== */
 .lang-switch a, .lang-switch span { display: inline-flex; align-items: center; min-height: 30px; padding: 4px 12px; }
 @media (max-width:420px){.lang-switch a, .lang-switch span{padding:4px 8px}}
-@media (max-width:369px){.nav__brand .logo{width:120px}}
+
 
 /* ===== 採用：勤務地で探す（xy_recruit.py） ===== */
 .jf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 28px}
