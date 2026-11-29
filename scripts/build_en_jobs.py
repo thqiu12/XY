@@ -110,19 +110,16 @@ def build(path, shell):
     title = TITLES.get(h1) or stop(f"{slug}: no translation for title {h1!r}")
     kind_ja = re.search(r"<h1>.*?</h1>\s*<p>.*?｜([^<]+)</p>", s, re.S)[1]
     kind = KINDS.get(kind_ja) or stop(f"{slug}: no translation for {kind_ja!r}")
-    rows_ja = re.findall(r"<tr><th>(.*?)</th><td>(.*?)</td></tr>", s)
+    rows_ja = re.findall(r"<tr><th[^>]*>(.*?)</th><td>(.*?)</td></tr>", s)
     rows = [(LABELS.get(k) or stop(f"{slug}: no translation for label {k!r}"), value(slug, k, v)) for k, v in rows_ja]
     d = dict(rows)
     place = d.get("School") or f"Head office ({d['Operated by']})"
     wage = d["Pay"]
-    full = f"{title}, {place}"
-    if "School" in d:
-        full += f" ({wage})"
-    page_title = f"{full} | Careers | XY Group"
-    desc = f"Job posting: {title} ({kind.lower()}) at {place}. Location: {d['Location']}. Pay: {wage}."
+    page_title = f"{title}{', ' + wage if 'School' in d else ''} | XY Group Careers"
+    desc = f"{title} at {place}. Location: {d['Location']}. Pay: {wage}."
     url = f"{SITE}en/jobs/{slug}.html"
 
-    head, rest = shell.split("<main>", 1)
+    head, rest = re.split(r"<main[^>]*>", shell, maxsplit=1)
     tail = rest.split("</main>", 1)[1]
     head, tail = deeper(head), deeper(tail)
     head = re.sub(r"<title>.*?</title>", lambda m: f"<title>{html.escape(page_title)}</title>", head, count=1)
@@ -148,8 +145,8 @@ def build(path, shell):
     t = html.escape(title)
     apply_btn = f'<a class="btn btn--primary" href="../../entry.html?job={slug}" hreflang="ja"><i class="ph ph-paper-plane-tilt"></i>Apply for this job</a>'
     sub = f"{place} (operated by {d['Operated by'].split(' (')[0]}), {wage}" if "School" in d else place
-    table = "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in rows)
-    main = f"""<main>
+    table = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in rows)
+    main = f"""<main id="main" tabindex="-1">
   <section class="page-hero">
     <div class="wrap">
       <div class="crumb"><a href="../index.html">Home</a> / <a href="../recruit.html">Careers</a> / {t}</div>

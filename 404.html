@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Outfit:wght@500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Outfit:wght@500;600&display=swap"></noscript>
 <link rel="stylesheet" href="/assets/vendor/phosphor/phosphor.css?v=41c6055f">
-<link rel="stylesheet" href="/css/style.css?v=31">
+<link rel="stylesheet" href="/css/style.css?v=33">
 <style>
   .nf { min-height: calc(100dvh - 71px); display: grid; place-items: center; text-align: center; padding: 60px 24px; }
   .nf__code { font-size: clamp(72px, 14vw, 140px); font-weight: 900; line-height: 1; color: var(--accent); letter-spacing: .02em; }
@@ -30,6 +30,7 @@
 <!-- ga4 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-565ZBVNB"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());</script><!-- /ga4 -->
 </head>
 <body>
+<a class="skip" href="#main">本文へ移動</a>
 
 <header class="site-header gx-header">
   <div class="wrap">
@@ -37,7 +38,7 @@
       <a class="nav__brand" href="/index.html" aria-label="XY Group ホーム">
         <img class="logo" src="/assets/logo.svg?v=3" alt="" width="122" height="34">
       </a>
-      <div class="nav__links"><a href="/index.html">ホーム</a><a href="/about.html">私たちについて</a><a href="/business.html">事業分野</a><a href="/technology.html">テクノロジー</a><a href="/recruit.html">採用情報</a><a href="/news.html">お知らせ</a></div>
+      <div class="nav__links"><a href="/index.html">ホーム</a><a href="/about.html">私たちについて</a><a href="/business.html">事業分野</a><a href="/technology.html">テクノロジー</a><a href="/recruit.html">採用情報</a><a href="/news.html">お知らせ</a><a class="nav__contact" href="/contact.html">お問い合わせ</a></div>
       <div class="nav__cta">
         <div class="lang-switch" role="group" aria-label="言語"><span aria-current="true">JA</span><a href="en/index.html" hreflang="en" lang="en">EN</a></div>
         <a class="gx-pill" href="/contact.html">Contact us</a>
@@ -47,7 +48,7 @@
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
   <div class="wrap">
     <div class="nf">
       <div>
@@ -72,5 +73,6 @@
   </div>
 </main>
 
+<script src="/js/site.js?v=1" defer></script>
 </body>
 </html>

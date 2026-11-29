@@ -67,6 +67,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
 }
 .btn:focus:not(:focus-visible) { outline: none; }
 ::selection { background: var(--accent-soft); color: var(--navy); }
+h1, h2, h3 { text-wrap: balance; word-break: auto-phrase; } /* 見出しの最後に 1 文字だけ残さない */
 h1, h2, h3, h4 { line-height: 1.35; font-weight: 700; letter-spacing: .01em; color: var(--ink); }
 
 /* ---------- layout helpers ---------- */
@@ -337,7 +338,7 @@ h1, h2, h3, h4 { line-height: 1.35; font-weight: 700; letter-spacing: .01em; col
 .cta__actions { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 12px; }
 .cta__actions .btn { justify-content: center; }
 .cta__phone { color: #fff; text-align: center; font-size: 14px; }
-.cta__phone b { display: block; font-size: 24px; font-weight: 900; letter-spacing: .02em; margin-top: 2px; }
+.cta__phone b { display: block; font-size: clamp(17px, 5.4vw, 24px); overflow-wrap: normal; white-space: nowrap; font-weight: 900; letter-spacing: .02em; margin-top: 2px; }
 .cta__phone a { color: #fff; }
 
 /* ---------- mission band (startup vision) ---------- */
@@ -375,7 +376,18 @@ h1, h2, h3, h4 { line-height: 1.35; font-weight: 700; letter-spacing: .01em; col
   .nav__cta .btn--primary { display: none; }
   .nav { padding: 0 10px 0 16px; }
 }
+@media (scripting: enabled) {
+  .float-cta { transition: opacity .25s, visibility .25s, transform .18s var(--ease), box-shadow .18s var(--ease), background .18s var(--ease); }
+  .float-cta:not(.on) { opacity: 0; visibility: hidden; }
+}
 @media (prefers-reduced-motion: reduce) { .float-cta { transition: none; } }
+/* 本文へ移動（キーボード操作のときだけ見える） */
+.skip { position: absolute; left: 12px; top: -140px; z-index: 200; background: #fff; color: var(--navy); font-weight: 700; padding: 12px 20px; border-radius: 0 0 12px 12px; box-shadow: 0 10px 30px rgba(15,39,71,.2); }
+.skip:focus { top: 0; }
+main:focus { outline: none; }
+.nb { display: inline-block; }
+.nav__links .nav__contact { display: none; }
+@media (max-width: 1180px) { .nav.open .nav__links .nav__contact { display: block; border-bottom: 0; color: var(--accent-ink); font-weight: 700; } }
 
 /* ---------- news / お知らせ ---------- */
 .news__list { max-width: 840px; margin: 0 auto; }
@@ -583,7 +595,9 @@ h1, h2, h3, h4 { line-height: 1.35; font-weight: 700; letter-spacing: .01em; col
 .prose .updated { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
 
 /* ---------- reveal animation (motion intensity 3) ---------- */
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+/* スクリプトが動く環境でだけ隠しておく */
+@media (scripting: enabled) { .reveal { opacity: 0; transform: translateY(18px); } }
+.reveal { transition: opacity .7s var(--ease), transform .7s var(--ease); }
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
@@ -730,6 +744,7 @@ h1, h2, h3, h4 { line-height: 1.35; font-weight: 700; letter-spacing: .01em; col
 .svc--link:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
 .job-group{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-lg);padding:26px;margin:0 0 22px;box-shadow:var(--shadow)}
 .job-group__head{display:flex;gap:16px;align-items:flex-start;margin-bottom:14px}
+.job-group__head .svc__icon{flex:none}
 .job-group__head h3{margin:0;font-size:21px;display:flex;align-items:baseline;gap:10px}
 .job-group__head h3 small{font-size:13px;color:var(--muted);font-weight:700}
 .job-group__head p{margin:6px 0 0;color:var(--muted);font-size:14.5px}
@@ -738,7 +753,7 @@ h1, h2, h3, h4 { line-height: 1.35; font-weight: 700; letter-spacing: .01em; col
 .job-item{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px 44px 16px 16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-soft);color:var(--ink);text-decoration:none;transition:border-color .2s,background .2s}
 .job-item:hover{border-color:var(--accent);background:var(--accent-soft)}
 .job-item__tags{display:flex;flex-wrap:wrap;gap:6px}
-.job-item__tags .ptag{font-size:12px}
+.job-item__tags .ptag{font-size:12px;margin:0;padding:3px 10px;background:#fff;border:1px solid var(--line);color:var(--ink-2);gap:4px;letter-spacing:.02em}
 .ptag--loc i{margin-right:2px}
 .job-item__title{font-size:16.5px;line-height:1.45}
 .job-item__meta{font-size:13px;color:var(--muted)}
