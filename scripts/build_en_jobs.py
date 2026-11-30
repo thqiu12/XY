@@ -140,10 +140,10 @@ def build(path, shell):
     head = re.sub(r'<a href="[^"]*" hreflang="ja" lang="ja">JA</a>',
                   f'<a href="../../jobs/{slug}.html" hreflang="ja" lang="ja">JA</a>', head, count=1)
     tail = re.sub(r'<a class="float-cta"[^>]*>.*?</a>',
-                  f'<a class="float-cta" href="../../entry.html?job={slug}" hreflang="ja" aria-label="Apply for this job"><i class="ph-fill ph-paper-plane-tilt"></i>Apply</a>',
+                  f'<a class="float-cta" href="../entry.html?job={slug}" aria-label="Apply for this job"><i class="ph-fill ph-paper-plane-tilt"></i>Apply</a>',
                   tail, count=1)
     t = html.escape(title)
-    apply_btn = f'<a class="btn btn--primary" href="../../entry.html?job={slug}" hreflang="ja"><i class="ph ph-paper-plane-tilt"></i>Apply for this job</a>'
+    apply_btn = f'<a class="btn btn--primary" href="../entry.html?job={slug}"><i class="ph ph-paper-plane-tilt"></i>Apply for this job</a>'
     sub = f"{place} (operated by {d['Operated by'].split(' (')[0]}), {wage}" if "School" in d else place
     table = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in rows)
     main = f"""<main id="main" tabindex="-1">
@@ -157,7 +157,7 @@ def build(path, shell):
   <section class="section">
     <div class="wrap">
       <div class="job-actions">{apply_btn}</div>
-      <p>The application form and résumé are in Japanese. This page is an English translation of the <a href="../../jobs/{slug}.html" hreflang="ja">Japanese job posting</a>.</p>
+      <p>Please submit your résumé in Japanese. This page is an English translation of the <a href="../../jobs/{slug}.html" hreflang="ja">Japanese job posting</a>.</p>
       <div class="section-head" style="margin-top:28px"><span class="eyebrow">Job details</span></div>
       <div class="job-table-wrap"><table class="profile-table job-table">{table}</table></div>
       <div class="job-actions">{apply_btn}<a class="btn btn--ghost" href="../recruit.html#jobs">See other openings</a></div>

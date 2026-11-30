@@ -572,7 +572,7 @@ main:focus { outline: none; }
 .form { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 34px; box-shadow: var(--shadow); }
 .field { display: grid; gap: 8px; margin-bottom: 20px; }
 .field label { font-size: 14.5px; font-weight: 700; color: var(--ink); }
-.field label .req { color: #d9342b; font-size: 12px; margin-left: 6px; }
+.field label .req, .field__label .req { color: #d9342b; font-size: 12px; margin-left: 6px; }
 .field input, .field textarea, .field select {
   font-family: var(--font); font-size: 15.5px; color: var(--ink); width: 100%;
   padding: 13px 15px; border: 1.5px solid var(--line-2); border-radius: var(--radius-sm);
@@ -878,7 +878,14 @@ main:focus { outline: none; }
 
 
 /* ===== 採用：勤務地で探す（xy_recruit.py） ===== */
-.jf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 28px}
+.jf-box{margin:0 0 28px}
+@media (scripting:none){.jf-box{display:none}}
+.jf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.jf .jf-label{min-width:112px}
+.jf-result{margin:16px 0 0;font-size:14px;font-weight:700;color:var(--navy)}
+.jf-none{margin:16px 0 0;padding:18px 20px;border:1px dashed var(--line-2);border-radius:var(--radius);color:var(--ink-2)}
+.jf-none[hidden],.jf-result[hidden]{display:none}
+.jf-reset{border:0;background:none;padding:6px 4px;font:inherit;font-weight:700;color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .jf-label{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--navy);margin-right:6px}
 .jf-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .jf-btn small{font-family:"Outfit",sans-serif;font-size:13px;color:var(--ink-3,#6b7280)}

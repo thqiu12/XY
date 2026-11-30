@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<script>try{if(sessionStorage.getItem("xy-entry-en")){sessionStorage.removeItem("xy-entry-en");window.__en=1;location.replace("en/entry-thanks.html")}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f2747">
 <meta property="og:image" content="https://xy-cloud.org/assets/og.png?v=3">
@@ -12,6 +13,9 @@
 <title>応募を受け付けました｜XY Group 採用情報</title>
 <meta name="description" content="ご応募ありがとうございました。">
 <link rel="canonical" href="https://xy-cloud.org/entry-thanks.html">
+<link rel="alternate" hreflang="ja" href="https://xy-cloud.org/entry-thanks.html">
+<link rel="alternate" hreflang="en" href="https://xy-cloud.org/en/entry-thanks.html">
+<link rel="alternate" hreflang="x-default" href="https://xy-cloud.org/entry-thanks.html">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:title" content="応募を受け付けました｜XY Group 採用情報">
@@ -24,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" fetchpriority="low" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..900&family=Outfit:wght@500..600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..900&family=Outfit:wght@500..600&display=swap"></noscript>
 <link rel="stylesheet" href="/assets/vendor/phosphor/phosphor.css?v=41c6055f">
-<link rel="stylesheet" href="css/style.css?v=33">
+<link rel="stylesheet" href="css/style.css?v=34">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -59,7 +63,7 @@
       </a>
       <div class="nav__links"><a href="index.html">ホーム</a><a href="about.html">私たちについて</a><a href="business.html">事業分野</a><a href="technology.html">テクノロジー</a><a href="recruit.html">採用情報</a><a href="news.html">お知らせ</a><a class="nav__contact" href="contact.html">お問い合わせ</a></div>
       <div class="nav__cta">
-        <div class="lang-switch" role="group" aria-label="言語"><span aria-current="true">JA</span><a href="en/recruit.html" hreflang="en" lang="en">EN</a></div>
+        <div class="lang-switch" role="group" aria-label="言語"><span aria-current="true">JA</span><a href="en/entry-thanks.html" hreflang="en" lang="en">EN</a></div>
         <a class="gx-pill" href="contact.html">Contact us</a>
         <button class="nav__toggle" id="navToggle" aria-label="メニューを開く" aria-expanded="false"><i class="ph ph-list"></i></button>
       </div>
@@ -99,7 +103,7 @@
     }
   })();
 </script>
-<script>if (window.gtag) gtag('event', 'apply_complete');</script>
+<script>if (window.gtag && !window.__en) gtag('event', 'apply_complete');</script>
 <script src="js/site.js?v=1" defer></script>
 </body>
 </html>

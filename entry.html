@@ -12,6 +12,9 @@
 <title>エントリー（応募フォーム）｜XY Group 採用情報</title>
 <meta name="description" content="XY Group の本部（労務・経理・総務）・専門学校の求人への応募フォームです。">
 <link rel="canonical" href="https://xy-cloud.org/entry.html">
+<link rel="alternate" hreflang="ja" href="https://xy-cloud.org/entry.html">
+<link rel="alternate" hreflang="en" href="https://xy-cloud.org/en/entry.html">
+<link rel="alternate" hreflang="x-default" href="https://xy-cloud.org/entry.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="エントリー（応募フォーム）｜XY Group 採用情報">
 <meta property="og:description" content="XY Group の本部（労務・経理・総務）・専門学校の求人への応募フォームです。">
@@ -23,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" fetchpriority="low" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..900&family=Outfit:wght@500..600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..900&family=Outfit:wght@500..600&display=swap"></noscript>
 <link rel="stylesheet" href="/assets/vendor/phosphor/phosphor.css?v=41c6055f">
-<link rel="stylesheet" href="css/style.css?v=33">
+<link rel="stylesheet" href="css/style.css?v=34">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -59,7 +62,7 @@
       </a>
       <div class="nav__links"><a href="index.html">ホーム</a><a href="about.html">私たちについて</a><a href="business.html">事業分野</a><a href="technology.html">テクノロジー</a><a href="recruit.html">採用情報</a><a href="news.html">お知らせ</a><a class="nav__contact" href="contact.html">お問い合わせ</a></div>
       <div class="nav__cta">
-        <div class="lang-switch" role="group" aria-label="言語"><span aria-current="true">JA</span><a href="en/recruit.html" hreflang="en" lang="en">EN</a></div>
+        <div class="lang-switch" role="group" aria-label="言語"><span aria-current="true">JA</span><a href="en/entry.html" hreflang="en" lang="en">EN</a></div>
         <a class="gx-pill" href="contact.html">Contact us</a>
         <button class="nav__toggle" id="navToggle" aria-label="メニューを開く" aria-expanded="false"><i class="ph ph-list"></i></button>
       </div>
@@ -101,7 +104,7 @@
 <script>(function(){var f=document.getElementById("entryForm");f.querySelector("[name=t]").value=Date.now();
 var sel=document.getElementById("f-job");function pick(){var o=sel.options[sel.selectedIndex];var c=o&&o.getAttribute("data-ctype");if(c){var r=f.querySelector('input[name=ctype][value="'+c+'"]');if(r)r.checked=true;}}
 var m=location.search.match(/[?&]job=([\w-]+)/);if(m){sel.value=m[1];pick();}sel.addEventListener("change",pick);
-f.addEventListener("submit",function(ev){var c=document.getElementById("f-cv").files[0];if(c&&c.size>5*1024*1024){ev.preventDefault();alert("履歴書のファイルは5MB以内にしてください。");}});})();</script>
+f.addEventListener("submit",function(ev){var c=document.getElementById("f-cv").files[0];if(c&&c.size>5*1024*1024){ev.preventDefault();alert("履歴書のファイルは5MB以内にしてください。");}try{sessionStorage.removeItem("xy-entry-en")}catch(e){}});})();</script>
 
 <footer class="site-footer gx-footer">
   <div class="gx-ft">
