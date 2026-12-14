@@ -3,7 +3,7 @@
   var cta = document.querySelector('.float-cta');
   if (cta) {
     // 最初の見出し部分・求人一覧・フッターが見えている間は隠す（文字に重ならないように）
-    var zones = document.querySelectorAll('.gx-hero, .hero, .page-hero, .site-footer, #jobs');
+    var zones = document.querySelectorAll('.gx-hero, .hero, .page-hero, .cj-hero, .site-footer, #jobs');
     if ('IntersectionObserver' in window && zones.length) {
       var seen = new Set();
       var io = new IntersectionObserver(function (es) {
